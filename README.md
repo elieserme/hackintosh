@@ -42,7 +42,7 @@ Motherboard audio has been **disabled on MacOS Tahoe**. Please use audio through
 | :--------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 |     **CPU**      | **[Intel i7 9700KF](https://www.intel.com.br/content/www/br/pt/products/sku/190885/intel-core-i79700kf-processor-12m-cache-up-to-4-90-ghz/specifications.html)** 9th gen 8 core 3,6GHz with Turbo Boost up to 4,9GHz          |
 | **Motherboard**  | **[ASUS ROG STRIX B360-G Gaming](https://rog.asus.com/motherboards/rog-strix/rog-strix-b360-g-gaming-model/)** Micro ATX see **[recommended settings](#bios-settings)**                                                                                               |
-|     **RAM**      | **2 x [Kingston KVR26N19D8/16](https://www.kingston.com/datasheets/KVR26N19D8_16.pdf)** 16GB DDR4 2666MHz _(native jedec speed without XMP profile)_                                                                   |
+|     **RAM**      | **2 x [Kingston KVR26N19D8/16](https://www.kingston.com/datasheets/KVR26N19D8_16.pdf)** 32GB DDR4 2666MHz _(native jedec speed without XMP profile)_                                                                   |
 |     **GPU**      | **[Sapphire RX 6600XT 8GB](https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-6600-xt-8g-gddr6)** Dedicated Video Card                                                                         |
 |     **NVMe**     | **[SSSTC CA5-8D256](https://www.ssstc.com)** 256GB PCIe NVMe                                               |
 |     **Bluetooth**     | **[TP-Link UB400 version 1.0](https://www.tp-link.com/en/home-networking/bluetooth-adapter/ub400/)** Bluetooth 4.0 USB adapter _(connected to HS07 USB port as internal)_                                               |
@@ -77,7 +77,7 @@ ASUS ROG STRIX B360-G Gaming using **BIOS version 3101** settings for MacOS:
 - Advanced &gt; CPU Configuration &gt; CPU Power Management Control &gt; CPU C8 Report &gt; **Enabled**
 - Advanced &gt; CPU Configuration &gt; CPU Power Management Control &gt; CPU C9 Report &gt; **Enabled**
 - Advanced &gt; CPU Configuration &gt; CPU Power Management Control &gt; CPU C10 Report &gt; **Enabled**
-- Advanced &gt; CPU Configuration &gt; CPU Power Management Control &gt; Package C State Limit &gt; **C10**
+- Advanced &gt; CPU Configuration &gt; CPU Power Management Control &gt; Package C State Limit &gt; **CPU Default**
 - Advanced &gt; CPU Configuration &gt; CPU Power Management Control &gt; CFG Lock &gt; **Disabled**
 - Advanced &gt; System Agent (SA) Configuration &gt; VT-d &gt; **Enabled**
 - Advanced &gt; PCH Configuration &gt; System Time and Alarm Source &gt; **Legacy RTC**
