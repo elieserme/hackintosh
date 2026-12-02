@@ -1,22 +1,27 @@
 #!/bin/zsh
 
-### Need HomeBrew installed first (https://brew.sh)
-### /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
-### Need XCode install first
+### brew
+sudo mkdir -p /usr/local/Homebrew /usr/local/bin                                               
+sudo chown -R "$(whoami)":admin /usr/local/Homebrew
+git clone --branch 6.0.22 --depth 1 https://github.com/Homebrew/brew.git /usr/local/Homebrew
+sudo ln -sf /usr/local/Homebrew/bin/brew /usr/local/bin/brew
+xcode-select --install
+sudo mkdir -p /usr/local/var                                                                         
+sudo mkdir -p /usr/local/etc                                                                         
+sudo chown -R $(whoami):admin /usr/local/*
+sudo mkdir -p /usr/local/Cellar /usr/local/Frameworks /usr/local/include /usr/local/lib /usr/local/opt /usr/local/sbin                                       
+sudo chown -R $(whoami) /usr/local/Cellar /usr/local/Frameworks /usr/local/include /usr/local/lib /usr/local/opt /usr/local/sbin
+sudo install -d -o $(whoami) -g admin /usr/local/share
 
 ### source changes and oh-my-zsh installation on previous step
 source ~/.zshrc
 
 ### agnoster for oh-my-zsh
 git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
-sed -i'.zshrc_backup1' 's/plugins=(git)/plugins=(git zsh-autosuggestions)/g' ~/.zshrc
+sed -i'.zshrc_backup1' 's/plugins=(git)/plugins=(git zsh-autosuggestions zsh-syntax-highlighting)/g' ~/.zshrc
 sed -i'.zshrc_backup2' 's/robbyrussell/agnoster/g' ~/.zshrc
-
-### python config
-cat >> ~/.zshrc << EZS3
-export PYTHONDONTWRITEBYTECODE=1
-export PYTHONUTF8=1
-EZS3
+brew install zsh-syntax-highlighting
+echo "source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" >> ~/.zshrc
 
 ### tools like linux
 brew install wget
@@ -26,7 +31,6 @@ brew install yt-dlp
 brew install ffmpeg
 brew install libdvdcss
 brew install gettext
-brew install neofetch
 
 ### web navigation
 brew install --cask google-chrome
@@ -38,14 +42,7 @@ echo 'eval "$(~/.local/bin/mise activate zsh)"' >> ~/.zshrc
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ### tools
 brew install --cask visual-studio-code
-brew install --cask imageoptim
-brew install --cask figma
 brew install --cask insomnia
-brew install --cask discord
-brew install --cask intellij-idea
-brew install --cask pycharm
-brew install --cask microsoft-teams
-brew install --cask dropbox
 brew install docker
 brew install --cask docker
 
@@ -60,8 +57,8 @@ source ~/.zshrc
 
 ### git instead of apple git
 brew install git
-git config --global user.name "MacMe"
-git config --global user.email "me@me.com"
+git config --global user.name "Elieser"
+git config --global user.email "eliesermorais@gmail.com"
 git config --global init.defaultBranch main
 git config --global pull.rebase false
 
@@ -70,27 +67,21 @@ brew install --cask github
 brew install gh
 
 ### apps
-brew install --cask appcleaner
 brew install --cask betterdisplay
-brew install --cask gimp
-brew install --cask inkscape
 brew install --cask keka
 brew install --cask iina
 brew install --cask handbrake
-brew install --cask zoom
-brew install --cask 1password
-brew install --cask 1password-cli
-brew install --cask spotify
-brew install --cask whatsapp
-brew install --cask transmission
-brew install --cask cyberduck
-brew install --cask balenaetcher
 brew install --cask stats
-brew install --cask fliqlo
 
 ### hackintosh
 brew install --cask hackintool
-brew install --cask silentknight
+
+### IA
+curl -fsSL https://claude.ai/install.sh | bash
+curl -fsSL https://opencode.ai/v2/install | bash
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+curl -fsSL https://github.com/akitaonrails/ai-memory/releases/latest/download/install.sh | sh
+ai-memory setup
 
 ### YOUTUBE DOWNLOAD SCRIPT
 sudo tee /usr/local/bin/youtube-download > /dev/null << YZS1
@@ -109,9 +100,19 @@ sudo chmod +x /usr/local/bin/youtube-music-download
 ### SITE DOWNLOAD SCRIPT
 sudo tee /usr/local/bin/site-download > /dev/null << YZS1
 #!/bin/bash
-wget --mirror --convert-links --adjust-extension --page-requisites --no-parent \$1
+wget --mirror --convert-links --adjust-extension --page-requisites --no-parent -r -erobots=off --user-agent="Mozilla/5.0 (X11; Fedora; Linux x86_64; rv:52.0) Gecko/20100101 Firefox/52.0" \$1
 YZS1
 sudo chmod +x /usr/local/bin/site-download
+
+### POWER SETTINGS
+sudo pmset -a proximitywake 0
+sudo pmset -a hibernatemode 0
+sudo pmset -a powernap 0
+sudo pmset -a networkoversleep 0
+sudo pmset -a womp 0
+defaults write com.apple.loginwindow PowerButtonSleepsSystem -bool yes
+# defaults write com.apple.AppleGVA gvaForceAMDAVCDecode -boolean yes
+pmset -g live
 
 ### fonts
 fonts_list=(
