@@ -18,3 +18,6 @@ Thumbs.db
 **/._*
 **/._*
 */._*
+
+# MemTest86 run logs
+EFI/OC/Tools/memtest86/MemTest86.log
